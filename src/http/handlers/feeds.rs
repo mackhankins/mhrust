@@ -42,3 +42,34 @@ pub async fn feed(store: Inject<ContentStore>) -> Response {
 
     xml.with_header("content-type", "application/atom+xml; charset=utf-8")
 }
+
+pub async fn sitemap(store: Inject<ContentStore>) -> Response {
+    let base = base_url();
+    let mut xml = String::new();
+    xml.push_str(r#"<?xml version="1.0" encoding="utf-8"?>"#);
+    xml.push_str(r#"<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">"#);
+
+    let url = |loc: String, lastmod: Option<&str>, freq: &str, pri: &str, xml: &mut String| {
+        xml.push_str("<url>");
+        xml.push_str(&format!("<loc>{loc}</loc>"));
+        if let Some(m) = lastmod {
+            xml.push_str(&format!("<lastmod>{m}</lastmod>"));
+        }
+        xml.push_str(&format!("<changefreq>{freq}</changefreq>"));
+        xml.push_str(&format!("<priority>{pri}</priority>"));
+        xml.push_str("</url>");
+    };
+
+    url(format!("{base}/"), None, "weekly", "1.0", &mut xml);
+    url(format!("{base}/blog"), None, "daily", "0.8", &mut xml);
+    url(format!("{base}/projects"), None, "weekly", "0.8", &mut xml);
+    for p in store.posts() {
+        url(format!("{base}/blog/{}", p.slug), Some(&p.date), "monthly", "0.6", &mut xml);
+    }
+    for p in store.projects() {
+        url(format!("{base}/projects/{}", p.slug), None, "monthly", "0.6", &mut xml);
+    }
+    xml.push_str("</urlset>");
+
+    xml.with_header("content-type", "application/xml; charset=utf-8")
+}

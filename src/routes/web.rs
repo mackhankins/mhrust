@@ -5,6 +5,7 @@ use crate::http::handlers::{blog, feeds, home, projects, tags};
 pub fn routes(route: &mut Router) {
     route.get("/", home::show);
     route.get("/feed", feeds::feed);
+    route.get("/sitemap.xml", feeds::sitemap);
     route.get("/blog", blog::index);
     route.get("/blog/{slug}", blog::show);
     route.get("/projects", projects::index);

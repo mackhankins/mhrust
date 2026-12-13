@@ -77,3 +77,12 @@ async fn feed_is_atom(app: Application) {
         .assert_ok()
         .assert_header_contains("content-type", "atom+xml");
 }
+
+#[laravel::test]
+async fn sitemap_is_xml(app: Application) {
+    app.get("/sitemap.xml")
+        .await
+        .assert_ok()
+        .assert_header_contains("content-type", "xml")
+        .assert_see("/blog");
+}
