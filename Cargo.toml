@@ -19,7 +19,7 @@ tokio = { version = "1", features = ["fs", "io-util", "macros"] }
 tracing = "0.1"
 
 # Content pipeline
-comrak = "1.4"
+comrak = { version = "1.4", features = ["syntect"] }
 gray_matter = "0.3"
 toml = "0.8"
 atom_syndication = "0.12"
