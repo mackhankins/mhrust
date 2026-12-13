@@ -1,0 +1,103 @@
+[profile]
+name = "Mack Hankins"
+eyebrow = "Developer & Creator"
+tagline = "Building tools, applications, and systems that solve real problems."
+avatar = "images/avatar.jpg"
+github = "https://github.com/mackhankins"
+x = "https://x.com/mackhankins"
+linkedin = "https://linkedin.com/in/mackhankins"
+
+[[profile.quick_facts]]
+label = "Focus"
+value = "Full-stack Development"
+
+[[profile.quick_facts]]
+label = "Primary Stack"
+value = "Laravel + Livewire"
+
+[[profile.quick_facts]]
+label = "Specialty"
+value = "Internal Tools"
+
+[[profile.skills]]
+group = "Backend"
+items = ["PHP", "Laravel", "Python", "Bash", "Node.js"]
+
+[[profile.skills]]
+group = "Frontend"
+items = ["Livewire", "Alpine.js", "React", "Tailwind"]
+
+[[profile.skills]]
+group = "Data & Infrastructure"
+items = ["MySQL", "PostgreSQL", "Redis", "Docker", "CI/CD"]
+
+[[profile.skills]]
+group = "Tools & Interests"
+items = ["Filament", "Git", "Claude", "Codex"]
+
+[[work_experiences]]
+company = "Mississippi Department of Archives and History"
+title = "Systems Administration Specialist III"
+description = "I wear a lot of hats here \u2014 and that's exactly how I like it. My work spans application development, systems administration, database management, hardware infrastructure, and CI/CD pipeline design, all in support of preserving and providing access to Mississippi's historical records."
+company_url = "https://mdah.ms.gov"
+start_date = "2014-09"
+
+[[work_experiences]]
+company = "Mississippi State Hospital"
+title = "Programmer Analyst I"
+description = "Developed and maintained web applications. Designed and documented database architectures for healthcare information systems. Translated business requirements into technical specifications."
+company_url = "https://www.msh.ms.gov/"
+start_date = "2012-09"
+end_date = "2014-09"
+
+[[work_experiences]]
+company = "Mississippi State Hospital"
+title = "Systems Operator II"
+description = "Administered IT help desk operations and technical support for 500+ end users. Resolved hardware, software, and application issues with minimal downtime."
+company_url = "https://www.msh.ms.gov/"
+start_date = "2009-06"
+end_date = "2012-09"
+
+[[work_experiences]]
+company = "Mississippi State Hospital"
+title = "Administrative Assistant I"
+description = "Provided tier-1 technical support via help desk for hardware and software issues."
+company_url = "https://www.msh.ms.gov/"
+start_date = "2008-07"
+end_date = "2009-06"
+
+[[work_experiences]]
+company = "Triple H Enterprises"
+title = "CEO / IT Director / Graphic Designer"
+description = "Developed custom web applications for e-commerce retail and wholesale operations. Directed all IT operations including network administration and system maintenance."
+company_url = ""
+start_date = "2002-09"
+end_date = "2008-06"
+
+[[certifications]]
+name = "Basic Supervisory Course"
+issuer = "Mississippi State Personnel Board"
+credential_url = ""
+icon = ""
+earned_at = "2026-01"
+
+[[certifications]]
+name = "Claude 101"
+issuer = "Anthropic Education"
+credential_url = "https://verify.skilljar.com/c/qsxhg2wde6no"
+icon = "anthropic"
+earned_at = "2026-04"
+
+[[certifications]]
+name = "Claude Code in Action"
+issuer = "Anthropic Education"
+credential_url = "http://verify.skilljar.com/c/oev5pgysyo8b"
+icon = "anthropic"
+earned_at = "2026-04"
+
+[[certifications]]
+name = "AI Fluency: Framework & Foundations"
+issuer = "Anthropic Education"
+credential_url = "https://verify.skilljar.com/c/wov27di4nve3"
+icon = "anthropic"
+earned_at = "2026-04"
