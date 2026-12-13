@@ -6,6 +6,11 @@ use crate::services::content::ContentStore;
 
 pub async fn index(store: Inject<ContentStore>) -> Page {
     let posts = store.posts();
+    head::merge(
+        Head::new()
+            .title("Stuff — Writing & Thoughts")
+            .description("Posts on software, infrastructure, and the occasional side project."),
+    );
     inertia::render("Blog/Index", props! { posts })
 }
 

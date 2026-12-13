@@ -6,6 +6,11 @@ use crate::services::content::ContentStore;
 
 pub async fn index(store: Inject<ContentStore>) -> Page {
     let projects = store.projects();
+    head::merge(
+        Head::new()
+            .title("Things — Projects")
+            .description("A collection of projects I've built and maintained."),
+    );
     inertia::render("Projects/Index", props! { projects })
 }
 

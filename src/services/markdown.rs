@@ -45,7 +45,18 @@ pub fn strip_html(html: &str) -> String {
             _ => {}
         }
     }
-    out
+    decode_entities(&out)
+}
+
+/// Decode the standard HTML entities comrak emits when escaping `<`, `>`, `&`, `"`, `'`
+/// inside code fences. `&amp;` is decoded last so `&amp;lt;` doesn't double-decode into `<`.
+fn decode_entities(text: &str) -> String {
+    text.replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&apos;", "'")
+        .replace("&amp;", "&")
 }
 
 /// Words / 200 wpm, rounded up, min 1.
@@ -71,5 +82,16 @@ mod tests {
         assert_eq!(strip_html("<p>hello <b>world</b></p>").trim(), "hello world");
         assert_eq!(reading_time(&"word ".repeat(201)), 2); // ceil(201/200)
         assert_eq!(reading_time("one two"), 1); // min 1
+    }
+
+    #[test]
+    fn strip_html_decodes_entities_without_double_decoding() {
+        assert_eq!(strip_html("<code>Vec&lt;T&gt; &amp;&amp; x</code>"), "Vec<T> && x");
+        assert_eq!(
+            strip_html("&quot;hi&quot; &#39;there&#39; &apos;you&apos;"),
+            "\"hi\" 'there' 'you'"
+        );
+        // &amp;lt; must decode to literal "&lt;", not "<".
+        assert_eq!(strip_html("&amp;lt;"), "&lt;");
     }
 }
