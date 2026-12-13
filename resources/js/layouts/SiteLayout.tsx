@@ -1,8 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { PropsWithChildren } from 'react';
 
-import type { Profile } from '@/types';
-
 function toggleTheme() {
     const el = document.documentElement;
     const dark = el.classList.toggle('dark');
@@ -10,7 +8,7 @@ function toggleTheme() {
 }
 
 export default function SiteLayout({ children }: PropsWithChildren) {
-    const profile = (usePage().props as unknown as { profile: Profile }).profile;
+    const profile = usePage().props.profile;
     return (
         <div className="min-h-screen flex flex-col">
             <nav className="sticky top-0 z-10 border-b border-line bg-page/80 backdrop-blur">
