@@ -1,66 +1,67 @@
 import { Link } from '@inertiajs/react';
 
+import Reveal from '@/Reveal';
 import SiteLayout from '@/layouts/SiteLayout';
 import type { Project } from '@/types';
+
+const ord = (i: number) => String(i + 1).padStart(2, '0');
 
 export default function ProjectsIndex({ projects }: { projects: Project[] }) {
     return (
         <SiteLayout>
             <header className="py-8 md:py-12">
-                <p className="text-eyebrow fade-up">Things</p>
-                <h1 className="text-page-title mt-3 fade-up" style={{ animationDelay: '70ms' }}>
+                <hr className="rule-top fade-up" />
+                <p className="text-eyebrow fade-up py-3">Things — Products &amp; Experiments</p>
+                <hr className="rule-bottom fade-up" style={{ animationDelay: '40ms' }} />
+                <h1 className="text-page-title mt-7 fade-up" style={{ animationDelay: '80ms' }}>
                     Things I&apos;ve built
                 </h1>
-                <p className="mt-4 max-w-prose text-muted fade-up" style={{ animationDelay: '140ms' }}>
-                    Products, experiments, and side projects.
+                <p className="lede mt-5 max-w-[34rem] fade-up" style={{ animationDelay: '150ms' }}>
+                    Products, experiments, and side projects — in roughly reverse order.
                 </p>
             </header>
             {projects.length === 0 ? (
-                <p className="mt-10 border-t border-line pt-10 text-muted">
+                <p className="mt-6 border-t border-line pt-10 font-serif text-xl text-muted italic">
                     Nothing here yet — check back soon.
                 </p>
             ) : (
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div className="index mt-4 border-t border-line">
                     {projects.map((p, i) => (
-                        <Link
+                        <Reveal
                             key={p.slug}
-                            href={`/projects/${p.slug}`}
-                            className="surface surface-interactive group fade-up flex flex-col overflow-hidden"
-                            style={{ animationDelay: `${90 + i * 60}ms` }}
+                            className={`index-item ${i === 0 ? 'index-item--lede' : ''}`}
+                            delay={i * 60}
                         >
-                            {p.image && (
-                                <div className="overflow-hidden border-b border-line">
-                                    <img
-                                        src={p.image}
-                                        alt=""
-                                        loading="lazy"
-                                        className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                                    />
-                                </div>
-                            )}
-                            <div className="flex flex-1 flex-col p-6">
-                                <div className="flex items-start justify-between gap-3">
-                                    <h2 className="row-title text-list-title transition-colors group-hover:text-accent">
-                                        {p.name}
-                                    </h2>
-                                    <span className="row-arrow mt-1.5 text-accent" aria-hidden="true">
-                                        →
+                            <Link href={`/projects/${p.slug}`} className="index-link">
+                                <span className="index-num">{ord(i)}</span>
+                                <span className="min-w-0">
+                                    <span className="index-title block">{p.name}</span>
+                                    <span className="mt-2 block text-muted">
+                                        {p.short_description}
                                     </span>
-                                </div>
-                                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
-                                    {p.short_description}
-                                </p>
-                                {p.tags.length > 0 && (
-                                    <div className="mt-4 flex flex-wrap gap-2">
-                                        {p.tags.slice(0, 4).map((t) => (
-                                            <span key={t.slug} className="chip">
-                                                {t.name}
-                                            </span>
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
-                        </Link>
+                                    {p.image && (
+                                        <img
+                                            src={p.image}
+                                            alt=""
+                                            loading="lazy"
+                                            className="index-thumb"
+                                        />
+                                    )}
+                                    {p.tags.length > 0 && (
+                                        <span className="mt-3.5 flex flex-wrap gap-2">
+                                            {p.tags.slice(0, 4).map((t) => (
+                                                <span key={t.slug} className="chip">
+                                                    {t.name}
+                                                </span>
+                                            ))}
+                                        </span>
+                                    )}
+                                </span>
+                                <span className="index-arrow" aria-hidden="true">
+                                    →
+                                </span>
+                            </Link>
+                        </Reveal>
                     ))}
                 </div>
             )}

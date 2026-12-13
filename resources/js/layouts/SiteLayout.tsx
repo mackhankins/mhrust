@@ -68,12 +68,13 @@ export default function SiteLayout({ children }: PropsWithChildren) {
 
             <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-12">{children}</main>
 
-            <footer className="mt-10 border-t border-line">
-                <div className="mx-auto max-w-5xl px-6 py-14">
-                    <p className="font-serif text-[clamp(1.6rem,1.2rem+1.6vw,2.4rem)] leading-tight tracking-tight">
+            <footer className="mt-16 border-t border-line">
+                <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+                    <p className="text-eyebrow text-eyebrow-accent">Fin.</p>
+                    <p className="mt-4 font-serif text-[clamp(2.4rem,1.6rem+4vw,4.5rem)] leading-[0.95] tracking-[-0.025em]">
                         Stuff <span className="hero-amp">&amp;</span> Things.
                     </p>
-                    <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
+                    <div className="mt-10 flex flex-col gap-4 border-t border-line pt-7 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
                         <span>
                             © {new Date().getFullYear()} {profile.name}. Built with Rust &amp; care.
                         </span>

@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 
+import Reveal from '@/Reveal';
 import SiteLayout from '@/layouts/SiteLayout';
 import type { Post, Project } from '@/types';
 
@@ -10,70 +11,78 @@ interface Props {
     projects: Project[];
 }
 
+const ord = (i: number) => String(i + 1).padStart(2, '0');
+
 export default function TagShow({ name, posts, projects }: Props) {
     return (
         <SiteLayout>
             <header className="py-8 md:py-12">
-                <p className="text-eyebrow fade-up">Tagged</p>
-                <h1 className="text-page-title mt-3 fade-up" style={{ animationDelay: '70ms' }}>
+                <hr className="rule-top fade-up" />
+                <p className="text-eyebrow fade-up py-3">Tagged</p>
+                <hr className="rule-bottom fade-up" style={{ animationDelay: '40ms' }} />
+                <h1 className="text-page-title mt-7 fade-up" style={{ animationDelay: '80ms' }}>
                     {name}
                 </h1>
-                <p className="mt-4 text-muted fade-up" style={{ animationDelay: '140ms' }}>
-                    {posts.length} {posts.length === 1 ? 'post' : 'posts'} · {projects.length}{' '}
-                    {projects.length === 1 ? 'project' : 'projects'}
+                <p className="lede mt-5 fade-up" style={{ animationDelay: '150ms' }}>
+                    {posts.length} {posts.length === 1 ? 'entry' : 'entries'} · {projects.length}{' '}
+                    {projects.length === 1 ? 'thing' : 'things'}
                 </p>
             </header>
             {posts.length === 0 && projects.length === 0 ? (
-                <p className="mt-10 border-t border-line pt-10 text-muted">Nothing tagged here yet.</p>
+                <p className="mt-6 border-t border-line pt-10 font-serif text-xl text-muted italic">
+                    Nothing tagged here yet.
+                </p>
             ) : (
                 <div className="space-y-14">
                     {posts.length > 0 && (
                         <section>
-                            <h2 className="text-eyebrow border-t border-line pt-8">Stuff</h2>
-                            <div className="mt-4 -space-y-px">
-                                {posts.map((p) => (
-                                    <Link
-                                        key={p.slug}
-                                        href={`/blog/${p.slug}`}
-                                        className="row-link border-t border-line py-6 first:border-t-0"
-                                    >
-                                        <div className="text-eyebrow">
-                                            {p.date} · {p.reading_time} min read
-                                        </div>
-                                        <div className="row-title mt-2 flex items-center gap-2 text-list-title">
-                                            {p.title}
-                                            <span className="row-arrow text-base" aria-hidden="true">
+                            <h2 className="text-eyebrow text-eyebrow-accent border-t border-line pt-8">
+                                Stuff
+                            </h2>
+                            <div className="index mt-4">
+                                {posts.map((p, i) => (
+                                    <Reveal key={p.slug} className="index-item" delay={i * 60}>
+                                        <Link href={`/blog/${p.slug}`} className="index-link">
+                                            <span className="index-num">{ord(i)}</span>
+                                            <span className="min-w-0">
+                                                <span className="text-eyebrow block">
+                                                    {p.date} · {p.reading_time} min read
+                                                </span>
+                                                <span className="index-title block">{p.title}</span>
+                                                <span className="mt-2 block line-clamp-2 text-muted">
+                                                    {p.excerpt}
+                                                </span>
+                                            </span>
+                                            <span className="index-arrow" aria-hidden="true">
                                                 →
                                             </span>
-                                        </div>
-                                        <p className="mt-2 line-clamp-2 text-muted">{p.excerpt}</p>
-                                    </Link>
+                                        </Link>
+                                    </Reveal>
                                 ))}
                             </div>
                         </section>
                     )}
                     {projects.length > 0 && (
                         <section>
-                            <h2 className="text-eyebrow border-t border-line pt-8">Things</h2>
-                            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                                {projects.map((p) => (
-                                    <Link
-                                        key={p.slug}
-                                        href={`/projects/${p.slug}`}
-                                        className="surface surface-interactive group flex flex-col p-6"
-                                    >
-                                        <div className="flex items-start justify-between gap-3">
-                                            <h3 className="row-title text-list-title transition-colors group-hover:text-accent">
-                                                {p.name}
-                                            </h3>
-                                            <span className="row-arrow mt-1.5 text-accent" aria-hidden="true">
+                            <h2 className="text-eyebrow text-eyebrow-accent border-t border-line pt-8">
+                                Things
+                            </h2>
+                            <div className="index mt-4">
+                                {projects.map((p, i) => (
+                                    <Reveal key={p.slug} className="index-item" delay={i * 60}>
+                                        <Link href={`/projects/${p.slug}`} className="index-link">
+                                            <span className="index-num">{ord(i)}</span>
+                                            <span className="min-w-0">
+                                                <span className="index-title block">{p.name}</span>
+                                                <span className="mt-2 block text-muted">
+                                                    {p.short_description}
+                                                </span>
+                                            </span>
+                                            <span className="index-arrow" aria-hidden="true">
                                                 →
                                             </span>
-                                        </div>
-                                        <p className="mt-2 text-sm leading-relaxed text-muted">
-                                            {p.short_description}
-                                        </p>
-                                    </Link>
+                                        </Link>
+                                    </Reveal>
                                 ))}
                             </div>
                         </section>
