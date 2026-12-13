@@ -69,3 +69,11 @@ async fn tag_page_aggregates_posts_and_projects(app: Application) {
 async fn tag_page_404_when_empty(app: Application) {
     app.get("/tags/does-not-exist").await.assert_not_found();
 }
+
+#[laravel::test]
+async fn feed_is_atom(app: Application) {
+    app.get("/feed")
+        .await
+        .assert_ok()
+        .assert_header_contains("content-type", "atom+xml");
+}

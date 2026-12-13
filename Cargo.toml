@@ -22,7 +22,6 @@ tracing = "0.1"
 comrak = { version = "1.4", features = ["syntect"] }
 gray_matter = "0.3"
 toml = "0.8"
-atom_syndication = "0.12"
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
 [profile.dev]

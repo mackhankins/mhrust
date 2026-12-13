@@ -1,0 +1,44 @@
+use laravel::prelude::*;
+
+use crate::services::content::ContentStore;
+
+pub(crate) fn base_url() -> String {
+    laravel::config().app.url.trim_end_matches('/').to_string()
+}
+
+pub(crate) fn escape_xml(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&apos;")
+}
+
+pub async fn feed(store: Inject<ContentStore>) -> Response {
+    let base = base_url();
+    let posts = store.posts();
+    let updated = posts.first().map(|p| p.date.as_str()).unwrap_or("1970-01-01");
+
+    let mut xml = String::new();
+    xml.push_str(r#"<?xml version="1.0" encoding="utf-8"?>"#);
+    xml.push_str(r#"<feed xmlns="http://www.w3.org/2005/Atom">"#);
+    xml.push_str("<title>Stuff &amp; Things — Mack Hankins</title>");
+    xml.push_str("<subtitle>Thoughts on development, tools, and building stuff.</subtitle>");
+    xml.push_str(&format!(r#"<link href="{base}/feed" rel="self"/>"#));
+    xml.push_str(&format!(r#"<link href="{base}/"/>"#));
+    xml.push_str(&format!("<id>{base}/</id>"));
+    xml.push_str(&format!("<updated>{updated}T00:00:00Z</updated>"));
+    xml.push_str("<author><name>Mack Hankins</name></author>");
+    for p in posts.iter().take(20) {
+        xml.push_str("<entry>");
+        xml.push_str(&format!("<title>{}</title>", escape_xml(&p.title)));
+        xml.push_str(&format!("<id>{base}/blog/{}</id>", p.slug));
+        xml.push_str(&format!(r#"<link href="{base}/blog/{}"/>"#, p.slug));
+        xml.push_str(&format!("<updated>{}T00:00:00Z</updated>", p.date));
+        xml.push_str(&format!("<summary>{}</summary>", escape_xml(&p.excerpt)));
+        xml.push_str("</entry>");
+    }
+    xml.push_str("</feed>");
+
+    xml.with_header("content-type", "application/atom+xml; charset=utf-8")
+}
