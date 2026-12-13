@@ -16,8 +16,8 @@ export default function Home({ posts, projects, resume }: Props) {
     return (
         <SiteLayout>
             {/* Hero — masthead + system diagram ---------------------------- */}
-            <section className="grid items-center gap-10 pt-8 pb-14 md:grid-cols-[1fr_250px] md:gap-14 md:pt-14 md:pb-20">
-                <div>
+            <section className="grid items-center gap-10 pt-8 pb-14 md:grid-cols-[minmax(0,1fr)_250px] md:gap-14 md:pt-14 md:pb-20">
+                <div className="min-w-0">
                     <p className="text-eyebrow fade-up">{profile.eyebrow}</p>
                     <h1 className="text-hero mt-5">
                         <span className="mast">

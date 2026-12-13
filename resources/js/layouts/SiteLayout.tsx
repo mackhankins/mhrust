@@ -35,10 +35,15 @@ export default function SiteLayout({ children }: PropsWithChildren) {
         <div className="flex min-h-screen flex-col">
             <nav className="site-nav" data-scrolled={scrolled}>
                 <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-                    <Link href="/" className="font-sans text-[1.25rem] font-semibold tracking-[-0.03em]">
-                        {profile.name}
+                    <Link
+                        href="/"
+                        aria-label={profile.name}
+                        className="inline-flex min-h-11 min-w-11 shrink-0 items-center font-sans text-[1.25rem] font-semibold tracking-[-0.03em] sm:min-w-0"
+                    >
+                        <span className="sm:hidden">MH</span>
+                        <span className="hidden sm:inline">{profile.name}</span>
                     </Link>
-                    <div className="flex items-center gap-7 text-sm">
+                    <div className="flex items-center gap-3 text-sm sm:gap-7">
                         <Link href="/blog" className="nav-link" data-active={active('/blog')}>
                             Stuff
                         </Link>
