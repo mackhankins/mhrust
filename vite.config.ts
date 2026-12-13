@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+
 import inertia from '@inertiajs/vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
@@ -14,6 +16,11 @@ export default defineConfig({
         tabWidth: 4,
         singleQuote: true,
         ignorePatterns: ['**/*.md', 'resources/views/**'],
+    },
+    resolve: {
+        alias: {
+            '@': fileURLToPath(new URL('./resources/js', import.meta.url)),
+        },
     },
     plugins: lazyPlugins(() => [
         laravel({
