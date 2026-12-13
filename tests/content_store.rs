@@ -7,8 +7,18 @@ fn store() -> ContentStore {
 #[test]
 fn excludes_drafts_and_sorts_posts_newest_first() {
     let s = store();
-    assert_eq!(s.posts().len(), 1); // draft excluded
-    assert_eq!(s.posts()[0].slug, "hello-world");
+    // draft ("secret-draft") and future-dated ("future-post", 2099-01-01) are both excluded,
+    // leaving "hello-world" (2020-01-02) and "second-post" (2021-06-15).
+    assert_eq!(s.posts().len(), 2);
+    assert_eq!(s.posts()[0].slug, "second-post");
+    assert_eq!(s.posts()[1].slug, "hello-world");
+}
+
+#[test]
+fn excludes_future_dated_posts() {
+    let s = store();
+    assert!(s.find_post("future-post").is_none());
+    assert!(!s.posts().iter().any(|p| p.slug == "future-post"));
 }
 
 #[test]
@@ -25,7 +35,11 @@ fn renders_post_html_and_maps_image_and_tags() {
 #[test]
 fn loads_projects_and_resume_and_tag_pages() {
     let s = store();
-    assert_eq!(s.projects().len(), 1);
+    // "alpha" (sort_order 0) and "demo" (sort_order 1); sorted ascending by sort_order.
+    assert_eq!(s.projects().len(), 2);
+    assert_eq!(s.projects()[0].slug, "alpha");
+    assert_eq!(s.projects()[1].slug, "demo");
+
     let proj = s.find_project("demo").expect("project");
     assert_eq!(proj.screenshots, vec!["/images/projects/a.png".to_string()]);
     assert_eq!(proj.tech_stack, vec!["Rust".to_string(), "React".to_string()]);
