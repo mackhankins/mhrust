@@ -86,3 +86,17 @@ async fn sitemap_is_xml(app: Application) {
         .assert_header_contains("content-type", "xml")
         .assert_see("/blog");
 }
+
+#[laravel::test]
+async fn llms_txt_lists_sections(app: Application) {
+    app.get("/llms.txt")
+        .await
+        .assert_ok()
+        .assert_header_contains("content-type", "text/plain")
+        .assert_see("## Blog Posts");
+}
+
+#[laravel::test]
+async fn llms_full_has_full_content(app: Application) {
+    app.get("/llms-full.txt").await.assert_ok().assert_see("# Mack Hankins — Full Content");
+}

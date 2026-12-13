@@ -73,3 +73,47 @@ pub async fn sitemap(store: Inject<ContentStore>) -> Response {
 
     xml.with_header("content-type", "application/xml; charset=utf-8")
 }
+
+pub async fn llms(store: Inject<ContentStore>) -> Response {
+    let base = base_url();
+    let mut s = String::new();
+    s.push_str("# Mack Hankins — Stuff & Things\n\n");
+    s.push_str("> Developer & Creator. Building tools, applications, and systems that solve real problems.\n\n");
+    s.push_str("## About\nMack Hankins is a full-stack developer. This site showcases public work and writing.\n\n");
+    s.push_str("## Sections\n");
+    s.push_str(&format!("- [Blog ({base}/blog)]({base}/blog): Writing about development and tools\n"));
+    s.push_str(&format!("- [Projects ({base}/projects)]({base}/projects): Public projects and tools\n"));
+    s.push_str(&format!("- [About]({base}/#about): Background and skills\n"));
+    s.push_str(&format!("- [RSS Feed]({base}/feed): Atom feed of blog posts\n\n"));
+    s.push_str("## Blog Posts\n");
+    if store.posts().is_empty() {
+        s.push_str("No posts published yet.\n");
+    }
+    for p in store.posts() {
+        s.push_str(&format!("- [{}]({base}/blog/{}): {}\n", p.title, p.slug, p.excerpt));
+    }
+    s.push_str("\n## Projects\n");
+    if store.projects().is_empty() {
+        s.push_str("No projects published yet.\n");
+    }
+    for p in store.projects() {
+        s.push_str(&format!("- [{}]({base}/projects/{}): {}\n", p.name, p.slug, p.short_description));
+    }
+    s.push_str(&format!("\n## Full Content\nFor complete article content, see: {base}/llms-full.txt\n"));
+
+    s.with_header("content-type", "text/plain; charset=utf-8")
+}
+
+pub async fn llms_full(store: Inject<ContentStore>) -> Response {
+    let base = base_url();
+    let mut s = String::from("# Mack Hankins — Full Content\n\n");
+    for p in store.posts() {
+        s.push_str(&format!("## {}\n", p.title));
+        s.push_str(&format!("URL: {base}/blog/{}\n", p.slug));
+        s.push_str(&format!("Published: {}\n", p.date));
+        s.push_str(&format!("Reading time: {} min\n\n", p.reading_time));
+        s.push_str(p.content_text.trim());
+        s.push_str("\n\n---\n\n");
+    }
+    s.with_header("content-type", "text/plain; charset=utf-8")
+}
