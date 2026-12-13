@@ -1,9 +1,11 @@
 use laravel::prelude::*;
 
-use crate::http::handlers::home;
+use crate::http::handlers::{blog, home};
 
 pub fn routes(route: &mut Router) {
     route.get("/", home::show);
+    route.get("/blog", blog::index);
+    route.get("/blog/{slug}", blog::show);
     route.permanent_redirect("/about", "/#about");
     route.fallback(async || laravel::abort(404));
 }

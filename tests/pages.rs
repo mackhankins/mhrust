@@ -11,3 +11,29 @@ async fn home_renders_with_posts_and_projects(app: Application) {
         .has("projects")
         .has("resume");
 }
+
+#[laravel::test]
+async fn blog_index_lists_posts(app: Application) {
+    app.get("/blog")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Blog/Index")
+        .has("posts");
+}
+
+#[laravel::test]
+async fn blog_show_renders_a_known_post(app: Application) {
+    // uses a real slug from content/posts — adjust to an existing one
+    app.get("/blog/a-simple-bash-script-for-multi-server-mysql-backups")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Blog/Show")
+        .has("post");
+}
+
+#[laravel::test]
+async fn blog_show_404_on_unknown(app: Application) {
+    app.get("/blog/nope-not-real").await.assert_not_found();
+}
