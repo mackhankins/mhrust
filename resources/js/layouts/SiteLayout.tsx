@@ -35,7 +35,7 @@ export default function SiteLayout({ children }: PropsWithChildren) {
         <div className="flex min-h-screen flex-col">
             <nav className="site-nav" data-scrolled={scrolled}>
                 <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-                    <Link href="/" className="font-serif text-[1.35rem] tracking-tight">
+                    <Link href="/" className="font-sans text-[1.25rem] font-semibold tracking-[-0.03em]">
                         {profile.name}
                     </Link>
                     <div className="flex items-center gap-7 text-sm">
@@ -71,7 +71,7 @@ export default function SiteLayout({ children }: PropsWithChildren) {
             <footer className="mt-16 border-t border-line">
                 <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
                     <p className="text-eyebrow text-eyebrow-accent">Fin.</p>
-                    <p className="mt-4 font-serif text-[clamp(2.4rem,1.6rem+4vw,4.5rem)] leading-[0.95] tracking-[-0.025em]">
+                    <p className="mt-4 font-sans text-[clamp(2.4rem,1.6rem+4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
                         Stuff <span className="hero-amp">&amp;</span> Things.
                     </p>
                     <div className="mt-10 flex flex-col gap-4 border-t border-line pt-7 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">

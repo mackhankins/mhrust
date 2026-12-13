@@ -9,26 +9,29 @@
 @source not '../../target';
 
 /* ================================================================= */
-/* Design tokens — "The Journal"                                      */
-/* Warm cream paper + a confident clay / terracotta accent.           */
-/* Accent is a DELIBERATE shift off generic blue: oklch hue ~42.      */
+/* Design tokens — "Blueprint & Chalk"                                */
+/* Cool chalk paper + drafting-ink blue. The journal of a software    */
+/* architect: system diagrams, module boundaries, quiet connections.  */
+/* Palette by Codex. Accent is drafting blue, oklch hue ~257.         */
 /* ================================================================= */
 
 @theme {
+    /* clean sans masthead · serif article headlines · mono technical meta */
     --font-sans:
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
-    /* Warm paper light palette (cream, NOT white) */
-    --color-page: #faf8f3; /* warm cream paper */
-    --color-raised: #ffffff; /* lifted surface */
-    --color-panel: #f1eee6; /* sunken panel / chip */
-    --color-ink: #211f1b; /* primary text, warm near-black */
-    --color-muted: #56514a; /* secondary text */
-    --color-faint: #8b847a; /* meta / eyebrow */
-    --color-line: #e6e1d6; /* hairline */
-    --color-accent: oklch(0.58 0.14 42); /* clay / terracotta ~#B4531F */
+    /* Cool chalk light palette (chalk, NOT white) */
+    --color-page: #f3f5f8; /* cool chalk paper */
+    --color-raised: #fafcfe; /* lifted surface */
+    --color-panel: #e5eaf1; /* sunken panel / chip */
+    --color-ink: #192432; /* primary text, blue near-black */
+    --color-muted: #455568; /* secondary text */
+    --color-faint: #5c6b7d; /* meta / eyebrow */
+    --color-line: #cdd6e1; /* hairline */
+    --color-accent: oklch(0.474 0.109 257); /* drafting blue ~#315C98 */
 }
 
 @layer base {
@@ -60,15 +63,15 @@
     html.dark {
         color-scheme: dark;
 
-        /* Warm-tinted, layered dark — charcoal not cold black */
-        --color-page: #191714;
-        --color-raised: #211e1a;
-        --color-panel: #131110;
-        --color-ink: #ece7de;
-        --color-muted: #b3aba0;
-        --color-faint: #857d72;
-        --color-line: #2e2a24;
-        --color-accent: oklch(0.72 0.13 46); /* lifted terracotta ~#E07A47 */
+        /* Cyanotype dark — blue-black layers, not cold black */
+        --color-page: #151b25;
+        --color-raised: #202a38;
+        --color-panel: #101620;
+        --color-ink: #e5ebf4;
+        --color-muted: #afbdd0;
+        --color-faint: #91a2ba;
+        --color-line: #35445b;
+        --color-accent: oklch(0.763 0.07 257); /* cornflower ~#96B4DF */
 
         --accent-wash: color-mix(in oklch, var(--color-accent) 14%, transparent);
         --accent-line: color-mix(in oklch, var(--color-accent) 42%, transparent);
@@ -87,13 +90,11 @@
 
     body {
         background-color: var(--color-page);
-        background-image: var(--grain);
-        background-repeat: repeat;
         color: var(--color-ink);
         font-family: var(--font-sans);
         font-size: 1.0625rem;
         line-height: 1.7;
-        font-variant-numeric: oldstyle-nums proportional-nums;
+        font-variant-numeric: proportional-nums;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
     }
@@ -135,11 +136,11 @@
 /* ================================================================= */
 
 .text-hero {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: clamp(3rem, 1.4rem + 8.4vw, 6rem);
-    line-height: 0.95;
-    letter-spacing: -0.025em;
-    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-weight: 600;
 }
 
 .text-page-title {
@@ -159,10 +160,11 @@
 }
 
 .text-eyebrow {
+    font-family: var(--font-mono);
     font-size: 0.72rem;
-    font-weight: 500;
+    font-weight: 400;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     font-variant-numeric: tabular-nums;
     color: var(--color-faint);
 }
@@ -924,4 +926,150 @@ html.dark .theme-toggle .icon-moon {
 .gallery-img:hover {
     transform: scale(1.02);
     border-color: var(--accent-line);
+}
+
+/* ================================================================= */
+/* Architecture diagram — the hero system topology (software, not    */
+/* drafting): layered nodes joined by labelled connectors.           */
+/* ================================================================= */
+
+.arch {
+    margin: 0;
+    padding: 0;
+}
+.arch-caption {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+    margin-bottom: 1.1rem;
+}
+.arch-node {
+    border: 1px solid var(--color-line);
+    border-radius: 3px;
+    background: var(--color-raised);
+    padding: 0.8rem 1rem;
+    transition:
+        border-color var(--dur-2) var(--ease-out),
+        box-shadow var(--dur-2) var(--ease-out);
+}
+.arch-node strong {
+    display: block;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: -0.01em;
+}
+.arch-node small {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.01em;
+}
+.arch-node--app {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--accent-wash);
+}
+.arch-connector {
+    position: relative;
+    margin-left: 1.1rem;
+    border-left: 1px solid var(--color-accent);
+    padding: 0.55rem 0 0.55rem 0.8rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+}
+.arch-connector::after {
+    content: '';
+    position: absolute;
+    bottom: 1px;
+    left: -3px;
+    width: 5px;
+    height: 5px;
+    border-right: 1px solid var(--color-accent);
+    border-bottom: 1px solid var(--color-accent);
+    transform: rotate(45deg);
+}
+.arch-legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+    color: var(--color-faint);
+}
+.arch-legend::before {
+    content: '';
+    width: 1rem;
+    border-top: 1px solid var(--color-accent);
+}
+
+/* ================================================================= */
+/* Entry list — calm "latest writing": mono meta column + headline   */
+/* ================================================================= */
+
+.entry-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--color-line);
+    transition: color var(--dur-2) var(--ease-out);
+}
+@media (min-width: 640px) {
+    .entry-row {
+        grid-template-columns: 7rem minmax(0, 1fr);
+        gap: 1.6rem;
+        padding: 1.8rem 0;
+    }
+}
+.entry-meta {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+    padding-top: 0.25rem;
+}
+.entry-headline {
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    transition: color var(--dur-1) var(--ease-out);
+}
+.entry-row:hover .entry-headline {
+    color: var(--color-accent);
+}
+.entry-excerpt {
+    margin-top: 0.55rem;
+    color: var(--color-muted);
+    max-width: 42rem;
+}
+
+/* section heading — ruled label row for calmer sections */
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--color-ink);
+    padding-top: 0.9rem;
+}
+.section-head h2 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+}
+.section-head span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
 }
