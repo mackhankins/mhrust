@@ -1,5 +1,5 @@
 use laravel::foundation::ApplicationBuilder;
-use laravel::head::{Feed, Head, OgType, TwitterCard};
+use laravel::head::{Feed, Head, OgImage, OgType, TwitterCard};
 use laravel::{Application, inertia};
 
 use crate::http::middleware::HandleInertiaRequests;
@@ -22,6 +22,7 @@ pub fn configure() -> ApplicationBuilder {
                     .canonical()
                     .og_type(OgType::Website)
                     .og_site_name(&config.app.name)
+                    .og_image(OgImage::new("/images/og-default.png").size(1200, 630))
                     .twitter_card(TwitterCard::SummaryLargeImage)
                     .feed(Feed::atom("/feed").title("Stuff & Things — Mack Hankins")),
             );

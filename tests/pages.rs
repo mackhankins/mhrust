@@ -13,6 +13,15 @@ async fn home_renders_with_posts_and_projects(app: Application) {
 }
 
 #[laravel::test]
+async fn home_has_default_og_image(app: Application) {
+    app.get("/")
+        .await
+        .assert_ok()
+        .assert_head()
+        .meta("og:image", "http://mhrust.test/images/og-default.png");
+}
+
+#[laravel::test]
 async fn blog_index_lists_posts(app: Application) {
     app.get("/blog")
         .await
@@ -98,5 +107,8 @@ async fn llms_txt_lists_sections(app: Application) {
 
 #[laravel::test]
 async fn llms_full_has_full_content(app: Application) {
-    app.get("/llms-full.txt").await.assert_ok().assert_see("# Mack Hankins — Full Content");
+    app.get("/llms-full.txt")
+        .await
+        .assert_ok()
+        .assert_see("# Mack Hankins — Full Content");
 }

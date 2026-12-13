@@ -64,7 +64,13 @@ pub async fn sitemap(store: Inject<ContentStore>) -> Response {
     url(format!("{base}/blog"), None, "daily", "0.8", &mut xml);
     url(format!("{base}/projects"), None, "weekly", "0.8", &mut xml);
     for p in store.posts() {
-        url(format!("{base}/blog/{}", p.slug), Some(&p.date), "monthly", "0.6", &mut xml);
+        url(
+            format!("{base}/blog/{}", p.slug),
+            Some(&p.date),
+            "monthly",
+            "0.6",
+            &mut xml,
+        );
     }
     for p in store.projects() {
         url(format!("{base}/projects/{}", p.slug), None, "monthly", "0.6", &mut xml);
@@ -81,8 +87,12 @@ pub async fn llms(store: Inject<ContentStore>) -> Response {
     s.push_str("> Developer & Creator. Building tools, applications, and systems that solve real problems.\n\n");
     s.push_str("## About\nMack Hankins is a full-stack developer. This site showcases public work and writing.\n\n");
     s.push_str("## Sections\n");
-    s.push_str(&format!("- [Blog ({base}/blog)]({base}/blog): Writing about development and tools\n"));
-    s.push_str(&format!("- [Projects ({base}/projects)]({base}/projects): Public projects and tools\n"));
+    s.push_str(&format!(
+        "- [Blog ({base}/blog)]({base}/blog): Writing about development and tools\n"
+    ));
+    s.push_str(&format!(
+        "- [Projects ({base}/projects)]({base}/projects): Public projects and tools\n"
+    ));
     s.push_str(&format!("- [About]({base}/#about): Background and skills\n"));
     s.push_str(&format!("- [RSS Feed]({base}/feed): Atom feed of blog posts\n\n"));
     s.push_str("## Blog Posts\n");
@@ -97,9 +107,14 @@ pub async fn llms(store: Inject<ContentStore>) -> Response {
         s.push_str("No projects published yet.\n");
     }
     for p in store.projects() {
-        s.push_str(&format!("- [{}]({base}/projects/{}): {}\n", p.name, p.slug, p.short_description));
+        s.push_str(&format!(
+            "- [{}]({base}/projects/{}): {}\n",
+            p.name, p.slug, p.short_description
+        ));
     }
-    s.push_str(&format!("\n## Full Content\nFor complete article content, see: {base}/llms-full.txt\n"));
+    s.push_str(&format!(
+        "\n## Full Content\nFor complete article content, see: {base}/llms-full.txt\n"
+    ));
 
     s.with_header("content-type", "text/plain; charset=utf-8")
 }
