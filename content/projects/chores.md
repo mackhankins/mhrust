@@ -1,6 +1,6 @@
 ---
 name: "Chores"
-short_description: " A family chore management app with rotating schedules, kid-friendly PIN check-in, and SMS reminders."
+short_description: "A family chore management app with rotating schedules, kid-friendly PIN check-in, and SMS reminders."
 url: ""
 repository_url: "https://github.com/mackhankins/chores"
 image: "projects/01KNZAVT7C89QHAW273P97YDSM.jpg"

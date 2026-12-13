@@ -1,6 +1,6 @@
 ---
 name: "Digital Archives Platform"
-short_description: " A digital archive platform for the Mississippi Department of Archives and History, providing public access to digitized historical documents, photographs, government records, and other archival materials from Mississippi's rich history."
+short_description: "A digital archive platform for the Mississippi Department of Archives and History, providing public access to digitized historical documents, photographs, government records, and other archival materials from Mississippi's rich history."
 url: "https://da.mdah.ms.gov"
 repository_url: ""
 image: "projects/01KMP0E27HAKKGKB9W6AWSGTD6.png"

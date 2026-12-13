@@ -2,7 +2,7 @@
 name = "Mack Hankins"
 eyebrow = "Developer & Creator"
 tagline = "Building tools, applications, and systems that solve real problems."
-avatar = "images/avatar.jpg"
+avatar = "/images/avatar.jpg"
 github = "https://github.com/mackhankins"
 x = "https://x.com/mackhankins"
 linkedin = "https://linkedin.com/in/mackhankins"

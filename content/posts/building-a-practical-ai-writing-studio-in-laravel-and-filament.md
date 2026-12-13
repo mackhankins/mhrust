@@ -1,6 +1,6 @@
 ---
 title: "Building a Practical AI Writing Studio in Laravel and Filament"
-date: ""
+date: "2026-11-01"
 excerpt: "I built an internal AI writing workflow in Laravel and Filament that can chat about ideas, reference older posts, attach Markdown documents, and create real drafts. The biggest lessons had less to do with prompting and more to do with product shape, tools, uploads, and production reality."
 image: ""
 tags: ["ai", "filament", "laravel", "openai"]
