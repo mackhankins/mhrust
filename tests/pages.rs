@@ -37,3 +37,18 @@ async fn blog_show_renders_a_known_post(app: Application) {
 async fn blog_show_404_on_unknown(app: Application) {
     app.get("/blog/nope-not-real").await.assert_not_found();
 }
+
+#[laravel::test]
+async fn projects_index_lists_projects(app: Application) {
+    app.get("/projects")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Projects/Index")
+        .has("projects");
+}
+
+#[laravel::test]
+async fn projects_show_404_on_unknown(app: Application) {
+    app.get("/projects/nope").await.assert_not_found();
+}
