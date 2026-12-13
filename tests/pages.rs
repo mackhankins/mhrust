@@ -52,3 +52,20 @@ async fn projects_index_lists_projects(app: Application) {
 async fn projects_show_404_on_unknown(app: Application) {
     app.get("/projects/nope").await.assert_not_found();
 }
+
+#[laravel::test]
+async fn tag_page_aggregates_posts_and_projects(app: Application) {
+    // "laravel" has both posts and projects tagged with it in content/
+    app.get("/tags/laravel")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Tags/Show")
+        .has("posts")
+        .has("projects");
+}
+
+#[laravel::test]
+async fn tag_page_404_when_empty(app: Application) {
+    app.get("/tags/does-not-exist").await.assert_not_found();
+}

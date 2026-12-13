@@ -1,6 +1,6 @@
 use laravel::prelude::*;
 
-use crate::http::handlers::{blog, home, projects};
+use crate::http::handlers::{blog, home, projects, tags};
 
 pub fn routes(route: &mut Router) {
     route.get("/", home::show);
@@ -8,6 +8,7 @@ pub fn routes(route: &mut Router) {
     route.get("/blog/{slug}", blog::show);
     route.get("/projects", projects::index);
     route.get("/projects/{slug}", projects::show);
+    route.get("/tags/{slug}", tags::show);
     route.permanent_redirect("/about", "/#about");
     route.fallback(async || laravel::abort(404));
 }
