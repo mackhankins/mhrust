@@ -197,6 +197,22 @@ export default function Home({ posts, projects, resume }: Props) {
                 </div>
                 <Reveal delay={80}>
                     <aside className="space-y-9 md:border-l md:border-line md:pl-10">
+                        {profile.avatar && (
+                            <div className="flex items-center gap-4">
+                                <img
+                                    src={profile.avatar}
+                                    alt={profile.name}
+                                    width={80}
+                                    height={80}
+                                    loading="lazy"
+                                    className="size-20 shrink-0 rounded-full object-cover ring-1 ring-line"
+                                />
+                                <div>
+                                    <div className="font-medium">{profile.name}</div>
+                                    <div className="text-eyebrow mt-1">{profile.eyebrow}</div>
+                                </div>
+                            </div>
+                        )}
                         {profile.quick_facts.length > 0 && (
                             <div>
                                 <h3 className="text-eyebrow">Quick Facts</h3>
