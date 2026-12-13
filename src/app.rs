@@ -1,11 +1,31 @@
 use laravel::foundation::ApplicationBuilder;
+use laravel::head::{Feed, Head, OgType, TwitterCard};
 use laravel::{Application, inertia};
 
 use crate::http::middleware::HandleInertiaRequests;
 use crate::routes;
+use crate::services::content::ContentStore;
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
+        .with_services(|app| {
+            app.singleton(async |_app| Ok(ContentStore::build("content")?));
+        })
+        .booted(async |app| {
+            app.resolve::<ContentStore>().await?;
+            Ok(())
+        })
+        .with_head(|head, config| {
+            head.defaults(
+                Head::new()
+                    .description("Thoughts on development, tools, and building stuff.")
+                    .canonical()
+                    .og_type(OgType::Website)
+                    .og_site_name(&config.app.name)
+                    .twitter_card(TwitterCard::SummaryLargeImage)
+                    .feed(Feed::atom("/feed").title("Stuff & Things — Mack Hankins")),
+            );
+        })
         .with_routing(|routing, _| {
             routing.web(routes::web::routes).health("/up");
         })

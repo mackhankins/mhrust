@@ -1,0 +1,19 @@
+[profile]
+name = "Mack Hankins"
+eyebrow = "Developer & Creator"
+tagline = "Building things."
+avatar = "images/avatar.jpg"
+github = "https://github.com/mackhankins"
+x = "https://x.com/mackhankins"
+linkedin = "https://linkedin.com/in/mackhankins"
+
+[[work_experiences]]
+company = "ACME"
+title = "Engineer"
+description = "Did work."
+start_date = "2021-01"
+
+[[certifications]]
+name = "Cert"
+issuer = "Issuer"
+earned_at = "2025-03"
