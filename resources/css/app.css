@@ -560,7 +560,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in oklch, var(--color-page) 70%, transparent);
+    background: color-mix(in srgb, var(--color-page) 70%, transparent);
     border-bottom: 1px solid transparent;
     transition:
         border-color var(--dur-2) var(--ease-out),
@@ -568,7 +568,7 @@
         backdrop-filter var(--dur-2) var(--ease-out);
 }
 .site-nav[data-scrolled='true'] {
-    background: color-mix(in oklch, var(--color-page) 84%, transparent);
+    background: color-mix(in srgb, var(--color-page) 84%, transparent);
     backdrop-filter: saturate(1.4) blur(10px);
     -webkit-backdrop-filter: saturate(1.4) blur(10px);
     border-bottom-color: var(--color-line);
