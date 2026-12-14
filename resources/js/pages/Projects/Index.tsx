@@ -39,14 +39,6 @@ export default function ProjectsIndex({ projects }: { projects: Project[] }) {
                                     <span className="mt-2 block text-muted">
                                         {p.short_description}
                                     </span>
-                                    {p.image && (
-                                        <img
-                                            src={p.image}
-                                            alt=""
-                                            loading="lazy"
-                                            className="index-thumb"
-                                        />
-                                    )}
                                     {p.tags.length > 0 && (
                                         <span className="mt-3.5 flex flex-wrap gap-2">
                                             {p.tags.slice(0, 4).map((t) => (
