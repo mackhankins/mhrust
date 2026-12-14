@@ -42,14 +42,6 @@ export default function BlogIndex({ posts }: { posts: Post[] }) {
                                     <span className="mt-2 block line-clamp-2 text-muted">
                                         {p.excerpt}
                                     </span>
-                                    {p.image && (
-                                        <img
-                                            src={p.image}
-                                            alt=""
-                                            loading="lazy"
-                                            className="index-thumb"
-                                        />
-                                    )}
                                     {p.tags.length > 0 && (
                                         <span className="mt-3.5 flex flex-wrap gap-2">
                                             {p.tags.map((t) => (
